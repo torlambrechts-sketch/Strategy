@@ -55,7 +55,13 @@ export async function fetchSidebarSections(): Promise<SidebarSection[]> {
     title: section.title ?? undefined,
     items: items
       .filter((item) => item.section_id === section.id)
-      .map(({ section_id: _sectionId, sort_order: _sortOrder, ...item }) => item),
+      .map((item) => ({
+        id: item.id,
+        label: item.label,
+        href: item.href,
+        icon: item.icon,
+        active: item.active,
+      })),
   }));
 }
 
