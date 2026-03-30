@@ -1,70 +1,49 @@
-import { SetupChecklist, type ChecklistItem } from "@/modules/checklist/SetupChecklist";
 import { SidebarNav } from "@/modules/navigation/SidebarNav";
 import { TopNav } from "@/modules/navigation/TopNav";
 import type { SidebarSection } from "@/modules/navigation/types";
+import type {
+  Department,
+  MembershipRole,
+  OrganizationInvite,
+  OrganizationMembership,
+  Team,
+  TeamDepartmentRelationship,
+} from "@/types/organization";
 import { StrategicNodeDiagram } from "@/modules/strategy/StrategicNodeDiagram";
 import { TierThreadPanel } from "@/modules/strategy/TierThreadPanel";
+import { OrganizationWorkspace } from "@/modules/organization/OrganizationWorkspace";
 import { AppShellTemplate } from "@/template/AppShellTemplate";
 import type { TierDefinition, TierMapping } from "@/types/strategy";
 
 const sidebarSections: SidebarSection[] = [
   {
-    id: "overview",
-    title: "Journeys",
+    id: "strategy",
+    title: "Strategy",
     items: [
-      { id: "dashboard", label: "Dashboard", href: "#", icon: "dashboard" },
-      { id: "analysis", label: "Analysis", href: "#", icon: "analysis" },
+      { id: "home", label: "Dashboard", href: "#", icon: "home", active: true },
+      { id: "tiers", label: "5-Tier Framework", href: "#", icon: "tiers" },
+      { id: "objectives", label: "Business Objectives", href: "#", icon: "objectives" },
+      { id: "initiatives", label: "Initiatives", href: "#", icon: "initiatives" },
+      { id: "kpis", label: "Action Plans & KPIs", href: "#", icon: "kpis" },
     ],
   },
   {
-    id: "messaging",
+    id: "organization",
+    title: "Organization",
     items: [
-      { id: "campaigns", label: "Campaigns", href: "#", icon: "campaigns" },
-      { id: "broadcasts", label: "Broadcasts", href: "#", icon: "broadcasts" },
-      { id: "transactional", label: "Transactional", href: "#", icon: "transactional" },
-      { id: "deliveries", label: "Deliveries & Drafts", href: "#", icon: "deliveries" },
+      { id: "organization", label: "Organization Profile", href: "#", icon: "organization" },
+      { id: "members", label: "Members & Roles", href: "#", icon: "members" },
+      { id: "teams", label: "Teams", href: "#", icon: "teams" },
+      { id: "departments", label: "Departments", href: "#", icon: "departments" },
+      { id: "relationships", label: "Relationships", href: "#", icon: "relationships" },
     ],
   },
   {
-    id: "alignment",
+    id: "workspace",
+    title: "Workspace",
     items: [
-      { id: "people", label: "People", href: "#", icon: "people" },
-      {
-        id: "custom-objects",
-        label: "Custom Objects",
-        href: "#",
-        icon: "customObjects",
-        active: true,
-      },
-      { id: "segments", label: "Segments", href: "#", icon: "segments" },
+      { id: "settings", label: "Settings", href: "#", icon: "settings" },
     ],
-  },
-];
-
-const checklist: ChecklistItem[] = [
-  {
-    id: "create-account",
-    title: "Create your account",
-    status: "completed",
-    description: "Workspace identity and purpose are already configured.",
-  },
-  {
-    id: "add-people",
-    title: "Add people",
-    status: "active",
-    description: "Map leadership and department roles to business objectives.",
-  },
-  {
-    id: "create-first-message",
-    title: "Create your first message",
-    status: "upcoming",
-    description: "Define communication strategy linked to active initiatives.",
-  },
-  {
-    id: "setup-channels",
-    title: "Set up messaging channels",
-    status: "upcoming",
-    description: "Connect channels and resource allocations.",
   },
 ];
 
@@ -139,37 +118,170 @@ const tierMapping: TierMapping[] = [
   },
 ];
 
+const organizationMembers: OrganizationMembership[] = [
+  {
+    id: "member-1",
+    organizationId: "org-heituva",
+    userId: "user-owner",
+    userEmail: "owner@heituva.com",
+    userFullName: "Ari Founder",
+    role: "owner",
+    createdAt: "2026-03-30T00:00:00.000Z",
+  },
+  {
+    id: "member-2",
+    organizationId: "org-heituva",
+    userId: "user-manager",
+    userEmail: "ops@heituva.com",
+    userFullName: "Noor Operations",
+    role: "manager",
+    createdAt: "2026-03-30T00:00:00.000Z",
+  },
+];
+
+const organizationInvites: OrganizationInvite[] = [
+  {
+    id: "invite-1",
+    organizationId: "org-heituva",
+    email: "analyst@heituva.com",
+    role: "member",
+    invitedBy: "user-owner",
+    status: "pending",
+    expiresAt: "2026-04-30T00:00:00.000Z",
+    createdAt: "2026-03-30T00:00:00.000Z",
+  },
+];
+
+const organizationTeams: Team[] = [
+  {
+    id: "team-growth",
+    organizationId: "org-heituva",
+    name: "Growth Team",
+    description: "Owns activation KPIs and onboarding campaigns.",
+    createdAt: "2026-03-30T00:00:00.000Z",
+  },
+];
+
+const organizationDepartments: Department[] = [
+  {
+    id: "dept-revenue",
+    organizationId: "org-heituva",
+    name: "Revenue Operations",
+    description: "Aligns GTM process to strategic goals.",
+    createdAt: "2026-03-30T00:00:00.000Z",
+  },
+];
+
+const organizationRelationships: TeamDepartmentRelationship[] = [
+  {
+    id: "rel-1",
+    organizationId: "org-heituva",
+    userId: "user-manager",
+    teamId: "team-growth",
+    teamName: "Growth Team",
+    departmentId: "dept-revenue",
+    departmentName: "Revenue Operations",
+    relationshipType: "belongs_to",
+    createdAt: "2026-03-30T00:00:00.000Z",
+  },
+];
+
 export default function HomePage() {
   return (
-    <AppShellTemplate
-      topbar={<TopNav workspaceName="HeiTuva Strategy Studio" />}
-      sidebar={<SidebarNav sections={sidebarSections} />}
-    >
-      <div className="page-grid">
-        <SetupChecklist
-          title="Your Setup List"
-          subtitle="Get your account ready to send strategy-aligned operations."
-          items={checklist}
+    <>
+      <AppShellTemplate
+        topbar={<TopNav workspaceName="HeiTuva Strategy Studio" contextLabel="Organization workspace" />}
+        sidebar={<SidebarNav sections={sidebarSections} />}
+      >
+        <section className="panel auth-panel">
+          <div className="panel-header">
+            <h2 className="section-title">Organization registration & login</h2>
+            <p className="section-caption">
+              Register with organization name + slug, then log in with email. Supabase email registration
+              and confirmation flows are wired through API routes.
+            </p>
+          </div>
+          <div className="panel-body auth-grid">
+            <form className="auth-form stack-sm" action="/api/auth/register" method="post">
+              <h3>Create organization account</h3>
+              <label>
+                Organization name
+                <input className="input" name="organizationName" placeholder="HeiTuva Inc." required />
+              </label>
+              <label>
+                Organization slug
+                <input className="input" name="organizationSlug" placeholder="heituva" required />
+              </label>
+              <label>
+                Full name
+                <input className="input" name="fullName" placeholder="Ari Founder" required />
+              </label>
+              <label>
+                Work email
+                <input className="input" name="email" type="email" placeholder="owner@heituva.com" required />
+              </label>
+              <label>
+                Password
+                <input className="input" name="password" type="password" required />
+              </label>
+              <button className="button-primary" type="submit">
+                Register organization
+              </button>
+            </form>
+            <form className="auth-form stack-sm" action="/api/auth/login" method="post">
+              <h3>Sign in to organization</h3>
+              <label>
+                Organization slug
+                <input className="input" name="organizationSlug" placeholder="heituva" required />
+              </label>
+              <label>
+                Email
+                <input className="input" name="email" type="email" placeholder="user@heituva.com" required />
+              </label>
+              <label>
+                Password
+                <input className="input" name="password" type="password" required />
+              </label>
+              <button className="button-primary" type="submit">
+                Sign in
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <OrganizationWorkspace
+          members={organizationMembers}
+          invites={organizationInvites}
+          teams={organizationTeams}
+          departments={organizationDepartments}
+          relationships={organizationRelationships}
+          availableRoles={["owner", "admin", "manager", "member", "viewer"] satisfies MembershipRole[]}
         />
-        <StrategicNodeDiagram
-          title="Review your tier alignment connection"
-          caption="Every operational metric should trace directly into strategic intent."
-          nodes={[
-            { id: "people", label: "People", lane: "source", active: true },
-            { id: "kpi", label: "KPI Metric", lane: "source", active: true },
-            { id: "initiative", label: "Initiative", lane: "center", active: true },
-            { id: "objective", label: "Objective", lane: "target", active: true },
-            { id: "goal", label: "Strategic Goal", lane: "target", active: false },
-          ]}
-          edges={[
-            { from: "people", to: "initiative", state: "active" },
-            { from: "kpi", to: "initiative", state: "active" },
-            { from: "initiative", to: "objective", state: "active" },
-            { from: "initiative", to: "goal", state: "potential" },
-          ]}
-        />
-      </div>
-      <TierThreadPanel tiers={tiers} mapping={tierMapping} />
-    </AppShellTemplate>
+
+        <div className="page-grid">
+          <StrategicNodeDiagram
+            title="5-tier strategic thread"
+            caption="Each Tier 5 KPI is visually traceable to Tier 1 corporate purpose."
+            nodes={[
+              { id: "kpi", label: "Tier 5: KPI", lane: "source", active: true },
+              { id: "action", label: "Tier 5: Action Plan", lane: "source", active: true },
+              { id: "initiative", label: "Tier 4: Initiative", lane: "center", active: true },
+              { id: "objective", label: "Tier 3: Business Objective", lane: "target", active: true },
+              { id: "goal", label: "Tier 2: Strategic Goal", lane: "target", active: true },
+              { id: "purpose", label: "Tier 1: Corporate Purpose", lane: "target", active: true },
+            ]}
+            edges={[
+              { from: "kpi", to: "initiative", state: "active" },
+              { from: "action", to: "initiative", state: "active" },
+              { from: "initiative", to: "objective", state: "active" },
+              { from: "objective", to: "goal", state: "active" },
+              { from: "goal", to: "purpose", state: "active" },
+            ]}
+          />
+        </div>
+
+        <TierThreadPanel tiers={tiers} mapping={tierMapping} />
+      </AppShellTemplate>
+    </>
   );
 }

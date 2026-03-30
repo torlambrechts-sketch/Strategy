@@ -1,20 +1,18 @@
 import Link from "next/link";
 import {
-  IconActivityHeartbeat,
-  IconBroadcast,
-  IconChartDots,
+  IconBuilding,
+  IconBuildingSkyscraper,
+  IconChartArrowsVertical,
+  IconChartDots3,
   IconChecklist,
   IconChevronDown,
-  IconDashboard,
-  IconDatabaseImport,
-  IconFileAnalytics,
-  IconLayoutDashboard,
-  IconMessageCircle2,
-  IconMessageDots,
-  IconMessages,
-  IconShape,
-  IconTargetArrow,
-  IconUsers,
+  IconHierarchy2,
+  IconHome2,
+  IconLink,
+  IconListDetails,
+  IconSettings,
+  IconTopologyStar3,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import type { SidebarSection } from "./types";
 
@@ -69,33 +67,31 @@ export function SidebarNav({ sections }: SidebarNavProps) {
 function iconFor(icon: SidebarSection["items"][number]["icon"]) {
   const size = 16;
   switch (icon) {
-    case "dashboard":
-      return <IconLayoutDashboard size={size} stroke={1.8} />;
-    case "analysis":
-      return <IconFileAnalytics size={size} stroke={1.8} />;
-    case "campaigns":
-      return <IconMessages size={size} stroke={1.8} />;
-    case "broadcasts":
-      return <IconBroadcast size={size} stroke={1.8} />;
-    case "transactional":
-      return <IconMessageCircle2 size={size} stroke={1.8} />;
-    case "deliveries":
-      return <IconMessageDots size={size} stroke={1.8} />;
-    case "people":
-      return <IconUsers size={size} stroke={1.8} />;
-    case "customObjects":
-      return <IconShape size={size} stroke={1.8} />;
-    case "segments":
-      return <IconTargetArrow size={size} stroke={1.8} />;
-    case "activity":
-      return <IconActivityHeartbeat size={size} stroke={1.8} />;
-    case "data":
-      return <IconDatabaseImport size={size} stroke={1.8} />;
-    case "content":
+    case "home":
+      return <IconHome2 size={size} stroke={1.8} />;
+    case "tiers":
+      return <IconHierarchy2 size={size} stroke={1.8} />;
+    case "objectives":
       return <IconChecklist size={size} stroke={1.8} />;
+    case "initiatives":
+      return <IconListDetails size={size} stroke={1.8} />;
+    case "kpis":
+      return <IconChartDots3 size={size} stroke={1.8} />;
+    case "organization":
+      return <IconBuildingSkyscraper size={size} stroke={1.8} />;
+    case "members":
+      return <IconUsersGroup size={size} stroke={1.8} />;
+    case "teams":
+      return <IconTopologyStar3 size={size} stroke={1.8} />;
+    case "departments":
+      return <IconBuilding size={size} stroke={1.8} />;
+    case "relationships":
+      return <IconLink size={size} stroke={1.8} />;
+    case "settings":
+      return <IconSettings size={size} stroke={1.8} />;
     case "default":
-      return <IconDashboard size={size} stroke={1.8} />;
+      return <IconChartArrowsVertical size={size} stroke={1.8} />;
     default:
-      return <IconChartDots size={size} stroke={1.8} />;
+      return <IconChartDots3 size={size} stroke={1.8} />;
   }
 }
